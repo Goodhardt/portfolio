@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jon Gardner — Instructional Technologist</title>
+  <meta name="description" content="Portfolio of Jon Gardner, Instructional Technologist at Georgia Tech and M.S. Instructional Design & Technology candidate at Georgia State University." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Josefin+Sans:wght@300;400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem('jg_theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      /* Light mode: warm archival washi */
+      --bg: #F4F0E8;
+      --surface: #ECE6D9;
+      --ink: #1A1917;
+      --ink-soft: #4A463E;
+      --ink-muted: #6B655B;
+      --rule: rgba(138, 106, 44, 0.28);
+      --rule-strong: rgba(138, 106, 44, 0.58);
+      --accent: #8A6A2C;
+      --vermilion: #A33A2A;
+      --backdrop: rgba(26, 25, 23, 0.56);
+    }
+
+    html.dark {
+      /* Dark mode (default): deep sumi-ink / obsidian charcoal */
+      --bg: #0F0F0E;
+      --surface: #161614;
+      --ink: #EDEAE2;
+      --ink-soft: #C7C2B6;
+      --ink-muted: #9A9589;
+      --rule: rgba(212, 180, 117, 0.22);
+      --rule-strong: rgba(212, 180, 117, 0.50);
+      --accent: #C9A45C;
+      --vermilion: #B84A39;
+      --backdrop: rgba(8, 8, 7, 0.78);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .focus-outline:focus-visible,
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 1px solid var(--vermilion);
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: auto;
+      height: auto;
+      padding: 10px 16px;
+      clip: auto;
+      background: var(--accent);
+      color: var(--bg);
+      z-index: 100;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .font-display {
+      font-family: 'Tenor Sans', 'Josefin Sans', Georgia, serif;
+      font-weight: 400;
+    }
+
+    .font-deco {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .font-mono {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (min-width: 768px) {
+      .wrap {
+        padding: 0 48px;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-name {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .primary-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .primary-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--vermilion);
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      padding: 7px 12px;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .theme-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--rule);
+      padding: 7px 10px;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--rule);
+      background: var(--bg);
+      padding: 16px 24px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-drawer.open {
+        display: none;
+      }
+    }
+
+    /* Stepped Art Deco corner brackets */
+    .deco-frame {
+      position: relative;
+      padding: 36px 24px;
+    }
+
+    @media (min-width: 768px) {
+      .deco-frame {
+        padding: 64px 56px;
+      }
+    }
+
+    .deco-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    .deco-corner.tl {
+      top: 0;
+      left: 0;
+      border-top: 1px solid var(--rule-strong);
+      border-left: 1px solid var(--rule-strong);
+    }
+
+    .deco-corner.tr {
+      top: 0;
+      right: 0;
+      border-top: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule-strong);
+    }
+
+    .deco-corner.bl {
+      bottom: 0;
+      left: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      border-left: 1px solid var(--rule-strong);
+    }
+
+    .deco-corner.br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 1px solid var(--rule-strong);
+      border-right: 1px solid var(--rule-strong);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 64px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 108px 0 88px;
+      }
+    }
+
+    .hero-meta {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 28px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: 'Tenor Sans', 'Josefin Sans', Georgia, serif;
+      font-size: clamp(2.15rem, 5vw, 4rem);
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      max-width: 18ch;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      margin: 28px 0 0;
+      max-width: 58ch;
+      font-size: 17px;
+      line-height: 1.72;
+      color: var(--ink-soft);
+    }
+
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      border-bottom-color: var(--vermilion);
+      color: var(--accent);
+    }
+
+    /* Telemetry Strip */
+    .summary-strip {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 640px) {
+      .summary-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .summary-cell {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .summary-cell:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 640px) {
+      .summary-cell {
+        padding: 22px 24px;
+        border-bottom: none;
+        border-right: 1px solid var(--rule);
+      }
+      .summary-cell:first-child {
+        padding-left: 0;
+      }
+      .summary-cell:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+
+    .summary-label {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .summary-value {
+      margin-top: 6px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    /* Monumental Double-Rule Section Divider */
+    .section {
+      padding: 72px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 96px 0;
+      }
+    }
+
+    .section-divider {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 52px;
+    }
+
+    .double-rule {
+      height: 5px;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .divider-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .divider-num {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+    }
+
+    .divider-title {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    @media (min-width: 820px) {
+      .about-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 64px;
+      }
+    }
+
+    .about-heading {
+      margin: 0;
+      font-family: 'Tenor Sans', 'Josefin Sans', Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .principles-list {
+      margin: 32px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .principles-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .principles-list .idx {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.78;
+    }
+
+    .about-prose p {
+      margin: 0;
+    }
+
+    /* Filter Bar (Minimal inline text tabs, NO pills) */
+    .index-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .index-controls {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .index-note {
+      margin: 0;
+      max-width: 48ch;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid transparent;
+      padding: 6px 0;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn.active {
+      color: var(--ink);
+      border-bottom-color: var(--vermilion);
+    }
+
+    /* Architectural Project Index List */
+    .project-index {
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .project-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 28px 12px 28px 0;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.18s ease, padding-left 0.2s ease;
+    }
+
+    .project-row:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 768px) {
+      .project-row {
+        grid-template-columns: 64px 1fr auto;
+        align-items: start;
+        gap: 28px;
+        padding: 32px 16px 32px 0;
+      }
+    }
+
+    .project-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--accent);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .project-row:hover {
+      background-color: var(--surface);
+      padding-left: 16px;
+    }
+
+    .project-row:hover::before {
+      opacity: 1;
+    }
+
+    .row-index {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      padding-top: 5px;
+    }
+
+    .row-main {
+      min-width: 0;
+    }
+
+    .row-title {
+      margin: 0;
+      font-family: 'Tenor Sans', 'Josefin Sans', Georgia, serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .row-meta {
+      margin-top: 6px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+
+    .row-summary {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+
+    .row-action {
+      display: none;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding-top: 8px;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    @media (min-width: 768px) {
+      .row-action {
+        display: inline-block;
+      }
+    }
+
+    .project-row:hover .row-action {
+      color: var(--ink);
+    }
+
+    .row-mobile-action {
+      grid-column: 2;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    @media (min-width: 768px) {
+      .row-mobile-action {
+        display: none;
+      }
+    }
+
+    /* Skills Ledger (open 2x2 hairline grid, no boxes/pills) */
+    .skills-ledger {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    @media (min-width: 720px) {
+      .skills-ledger {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .skill-group {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .skill-group:last-child {
+      border-bottom: none;
+    }
+
+    @media (min-width: 720px) {
+      .skill-group {
+        padding: 36px 36px 36px 0;
+      }
+      .skill-group:nth-child(even) {
+        padding-left: 36px;
+        padding-right: 0;
+        border-left: 1px solid var(--rule);
+      }
+      .skill-group:nth-child(3),
+      .skill-group:nth-child(4) {
+        border-bottom: none;
+      }
+    }
+
+    .skill-title {
+      margin: 0;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .skill-items {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    @media (min-width: 820px) {
+      .contact-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: 64px;
+      }
+    }
+
+    .contact-heading {
+      margin: 0;
+      font-family: 'Tenor Sans', 'Josefin Sans', Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .contact-email-block {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .contact-email {
+      margin: 6px 0 18px;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .status-line {
+      margin-top: 14px;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      display: none;
+    }
+
+    .status-line.show {
+      display: block;
+    }
+
+    /* Minimal Underline Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    @media (min-width: 640px) {
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 10px 0;
+      font-size: 15px;
+      color: var(--ink);
+      transition: border-color 0.18s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.7;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-bottom-color: var(--vermilion);
+    }
+
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .form-note {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .form-feedback {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-left: 2px solid var(--accent);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .form-feedback.show {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--rule);
+      padding: 32px 0 44px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Full-Height Reading Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--backdrop);
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 100%;
+      max-width: 780px;
+      height: 100%;
+      background: var(--bg);
+      border-left: 1px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .drawer-header {
+      padding: 28px 28px 22px;
+      border-bottom: 1px solid var(--rule-strong);
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .drawer-header {
+        padding: 36px 48px 26px;
+      }
+    }
+
+    .drawer-header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+      pointer-events: none;
+    }
+
+    .drawer-kicker {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .drawer-title {
+      margin: 10px 0 0;
+      font-family: 'Tenor Sans', 'Josefin Sans', Georgia, serif;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .drawer-subtitle {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      padding: 8px 12px;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--vermilion);
+      color: var(--accent);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 28px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    @media (min-width: 640px) {
+      .drawer-body {
+        padding: 36px 48px 56px;
+      }
+    }
+
+    .drawer-note {
+      padding: 16px 20px;
+      border-left: 2px solid var(--accent);
+      background: var(--surface);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .drawer-note strong {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-right: 6px;
+    }
+
+    .drawer-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 640px) {
+      .drawer-metrics {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .drawer-metric {
+      padding: 16px 14px 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 640px) {
+      .drawer-metric {
+        padding: 18px 16px;
+        border-bottom: none;
+        border-right: 1px solid var(--rule);
+      }
+      .drawer-metric:first-child {
+        padding-left: 0;
+      }
+      .drawer-metric:last-child {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+
+    .drawer-metric-label {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .drawer-metric-value {
+      margin-top: 6px;
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .drawer-section h4 {
+      margin: 0 0 10px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .drawer-section p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    .drawer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 6px;
+    }
+
+    .drawer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid var(--rule-strong);
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .drawer-link:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .drawer-footer {
+      padding: 18px 28px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+    }
+
+    @media (min-width: 640px) {
+      .drawer-footer {
+        padding: 20px 48px;
+      }
+    }
+
+    .drawer-nav-group {
+      display: flex;
+      gap: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="sr-only skip-link">Skip to main content</a>
+
+  <!-- Minimal Top Bar -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">Jon Gardner</span>
+      </a>
+
+      <div class="nav-cluster">
+        <nav aria-label="Primary navigation" class="primary-nav">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#projects" class="nav-link">Index</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <button id="theme-toggle-btn" type="button" class="theme-btn" aria-pressed="true" aria-label="Switch to light mode">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="theme-label">Light</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" class="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="mobile-drawer">
+      <a href="#about" class="nav-link mobile-nav-link">About</a>
+      <a href="#projects" class="nav-link mobile-nav-link">Index</a>
+      <a href="#skills" class="nav-link mobile-nav-link">Skills</a>
+      <a href="#contact" class="nav-link mobile-nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="wrap">
+        <div class="deco-frame">
+          <span class="deco-corner tl" aria-hidden="true"></span>
+          <span class="deco-corner tr" aria-hidden="true"></span>
+          <span class="deco-corner bl" aria-hidden="true"></span>
+          <span class="deco-corner br" aria-hidden="true"></span>
+
+          <p class="hero-meta">Georgia Tech &nbsp;&middot;&nbsp; Georgia State University</p>
+          <h1 class="hero-title">I build practical training and learning systems that work for real people.</h1>
+          <p class="hero-lead">
+            Since 2018, I have worked across training, e-learning, and human performance—first leading customer support trainers, and now building courses and learning tools at Georgia Tech while finishing my Master's in Instructional Design and Technology at Georgia State University.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">Read Project Index &darr;</a>
+            <a href="#contact" class="btn-ghost">bonze13@gmail.com &rarr;</a>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-cell">
+              <div class="summary-label">Practice Since</div>
+              <div class="summary-value">2018</div>
+            </div>
+            <div class="summary-cell">
+              <div class="summary-label">Current Role</div>
+              <div class="summary-value">Instructional Technologist, Georgia Tech</div>
+            </div>
+            <div class="summary-cell">
+              <div class="summary-label">Graduate Study</div>
+              <div class="summary-value">M.S. IDT, Georgia State</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 About -->
+    <section id="about" class="section">
+      <div class="wrap">
+        <div class="section-divider" aria-hidden="true">
+          <div class="double-rule"></div>
+          <div class="divider-mark">
+            <span class="divider-num" aria-hidden="true">&#9671;</span>
+            <h2 class="divider-title">About</h2>
+          </div>
+          <div class="double-rule"></div>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <h3 class="about-heading">From theatre and support floors to learning systems.</h3>
+            <ul class="principles-list">
+              <li>
+                <span class="idx">I.</span>
+                <span>Start with what people actually need to do on the job or in daily life.</span>
+              </li>
+              <li>
+                <span class="idx">II.</span>
+                <span>Test prototypes early and fix what confuses real learners.</span>
+              </li>
+              <li>
+                <span class="idx">III.</span>
+                <span>Keep content modular, accessible, and easy for instructors to maintain.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="about-prose">
+            <p>
+              I started out in theatre and hospitality back in 2013, which taught me how to read an audience, keep people engaged, and stay calm when things go off-script. When I moved into managing customer support trainers in 2018, I saw firsthand how much bad training slows people down—and how much good, clear training helps them succeed.
+            </p>
+            <p>
+              Today, as an Instructional Technologist at Georgia Tech, I design e-learning, support faculty and trainers, and solve human performance problems across teams. Alongside that work, I am completing my Master's in Instructional Design and Technology at Georgia State University.
+            </p>
+            <p>
+              The index below gathers six projects spanning my Georgia State graduate coursework and earlier Articulate Storyline builds. Every entry clearly separates working builds from simulated evaluation data, fictional client scenarios, and archived source files.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Project Index -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="section-divider">
+          <div class="double-rule" aria-hidden="true"></div>
+          <div class="divider-mark">
+            <span class="divider-num" aria-hidden="true">&#9671;</span>
+            <h2 class="divider-title">Project Index</h2>
+          </div>
+          <div class="double-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="index-controls">
+          <p class="index-note">
+            Select any row to open the full reading drawer with problem framing, process, honest coursework notes, and verified links.
+          </p>
+
+          <div role="group" aria-label="Filter projects by area" class="filter-row">
+            <button type="button" data-filter="all" class="filter-btn active">All (06)</button>
+            <button type="button" data-filter="elearning" class="filter-btn">eLearning</button>
+            <button type="button" data-filter="management" class="filter-btn">Management</button>
+            <button type="button" data-filter="architecture" class="filter-btn">Architecture</button>
+          </div>
+        </div>
+
+        <div id="projects-list" class="project-index">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Skills & Tools -->
+    <section id="skills" class="section">
+      <div class="wrap">
+        <div class="section-divider">
+          <div class="double-rule" aria-hidden="true"></div>
+          <div class="divider-mark">
+            <span class="divider-num" aria-hidden="true">&#9671;</span>
+            <h2 class="divider-title">Skills &amp; Tools</h2>
+          </div>
+          <div class="double-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="skills-ledger">
+          <div class="skill-group">
+            <h3 class="skill-title">Design &amp; Learning Science</h3>
+            <ul class="skill-items">
+              <li>Knowles' Adult Learning Principles</li>
+              <li>Kapur's Productive Failure</li>
+              <li>Merrill's First Principles (Learn, See, Do)</li>
+              <li>Job Task, Cognitive Task &amp; DIF Analysis</li>
+              <li>Scenario-Based Assessment</li>
+              <li>WCAG 2.1 / 2.2 AA Accessibility</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-title">Authoring &amp; Interactive Media</h3>
+            <ul class="skill-items">
+              <li>Articulate Storyline 360</li>
+              <li>Articulate Rise 360</li>
+              <li>H5P &amp; Lumi Cloud</li>
+              <li>HTML / CSS / JavaScript</li>
+              <li>Storyboarding &amp; LXD Documentation</li>
+              <li>Voiceover &amp; Activity Scripting</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-title">Standards &amp; Architecture</h3>
+            <ul class="skill-items">
+              <li>SCORM Packaging &amp; HTML5 Output</li>
+              <li>1EdTech CASE &amp; QTI</li>
+              <li>Schema.org / LRMI</li>
+              <li>Spine &amp; Infill Learning Objects</li>
+              <li>Two-Tier Metadata Design</li>
+              <li>AI Transcript Triage Workflows</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-title">Planning &amp; Evaluation</h3>
+            <ul class="skill-items">
+              <li>Work Breakdown Structures (WBS)</li>
+              <li>Labor &amp; Cost Estimation</li>
+              <li>Risk Management &amp; Closeout Plans</li>
+              <li>Kirkpatrick / Phillips Evaluation Models</li>
+              <li>Gaps Map &amp; Rummler's Nine Variables</li>
+              <li>Three-Phase Usability Testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Contact -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="section-divider">
+          <div class="double-rule" aria-hidden="true"></div>
+          <div class="divider-mark">
+            <span class="divider-num" aria-hidden="true">&#9671;</span>
+            <h2 class="divider-title">Contact</h2>
+          </div>
+          <div class="double-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <h3 class="contact-heading">Reach out about instructional design, e-learning, or human performance.</h3>
+            <div class="contact-email-block">
+              <div class="summary-label">Direct Email</div>
+              <div class="contact-email">bonze13@gmail.com</div>
+              <div class="contact-actions">
+                <a href="mailto:bonze13@gmail.com" class="btn-primary">Email Directly</a>
+                <button id="copy-email-btn" type="button" class="btn-ghost">Copy Address</button>
+              </div>
+              <p id="copy-status" role="status" aria-live="polite" class="status-line">
+                Copied bonze13@gmail.com to clipboard.
+              </p>
+            </div>
+          </div>
+
+          <form
+            id="contact-form"
+            name="contact"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="form-grid"
+          >
+            <input type="hidden" name="form-name" value="contact" />
+            <p class="sr-only">
+              <label>Leave blank: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" required placeholder="Alex Rivera" />
+              </div>
+              <div class="field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" required placeholder="alex@example.com" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" required placeholder="Tell me what you are working on..."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn-primary">Send Note &rarr;</button>
+              <span class="form-note">Replies go to bonze13@gmail.com</span>
+            </div>
+
+            <div id="form-feedback" role="status" aria-live="polite" class="form-feedback">
+              Note recorded for preview. If viewing offline or before deployment, email <a href="mailto:bonze13@gmail.com" style="text-decoration: underline;">bonze13@gmail.com</a> directly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Jon Gardner &middot; Georgia, USA</span>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Index</a>
+        <a href="#skills">Skills</a>
+        <a href="mailto:bonze13@gmail.com">bonze13@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Height Reading Drawer -->
+  <div id="project-drawer" class="drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <div id="drawer-kicker" class="drawer-kicker"></div>
+          <h3 id="drawer-title" class="drawer-title"></h3>
+          <p id="drawer-subtitle" class="drawer-subtitle"></p>
+        </div>
+        <button id="drawer-close-btn" type="button" class="drawer-close" aria-label="Close reading drawer">
+          Close &times;
+        </button>
+      </div>
+
+      <div id="drawer-body" class="drawer-body">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-nav-group">
+          <button id="drawer-prev-btn" type="button" class="btn-ghost">&larr; Prev</button>
+          <button id="drawer-next-btn" type="button" class="btn-ghost">Next &rarr;</button>
+        </div>
+        <button id="drawer-done-btn" type="button" class="drawer-close">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'lt8360',
+        indexNum: '01',
+        category: 'elearning',
+        meta: '2026 \u00b7 GSU Coursework (LT 8360) \u00b7 Articulate Storyline 360 \u00b7 Prototype + Simulated Eval',
+        title: 'Designing Your Ideal Week',
+        subtitle: 'A self-paced Articulate Storyline 360 course prototype for working adults, paired with a simulated three-phase formative evaluation.',
+        summary: 'Grounded in Knowles\' adult learning principles, Kapur\'s productive failure, and Merrill\'s First Principles with a 21-slot weekly planner and focus-order accessibility.',
+        metrics: [
+          { label: 'Sim. Sample', value: '33 Learners' },
+          { label: 'Sim. L2 Pass', value: '94% (17/18)' },
+          { label: 'Sim. Avg Time', value: '62 min' },
+          { label: 'Sim. Rating', value: '4.3 / 5.0' }
+        ],
+        academicNote: 'The Articulate Storyline 360 Lesson 1 prototype and UI specs are real GSU coursework builds. The three-phase formative evaluation data (N = 33) was simulated for the LT 8360 assignment to practice instrument design and revision planning.',
+        problem: 'Most time-management courses lecture learners on productivity rules before they ever feel why their own routines break down. Designed for a hypothetical public-platform release without instructor support, the module needed to build motivation on its own, grade subjective scheduling skills fairly, and work cleanly with keyboard navigation and screen readers.',
+        process: 'Lesson 1 opens with a diagnostic reflection and a personal mission statement (Knowles), then asks learners to build an unassisted baseline schedule before seeing any rules (Kapur\'s productive failure). In Lessons 2 and 3, learners apply Merrill\'s First Principles—ranking obligations, protecting restorative "Glad It Happened" activities, and fixing conflicted schedules for a fictional persona named Maya. The interface uses a 16:9 dark-mode palette (#22252A, #3B5978, #6B2D38, #C85A32), global Storyline variables to carry choices across slides, and cleaned-up Focus Order alt text across all 21 schedule slots.',
+        outcome: 'In the simulated three-phase evaluation (3 one-on-one sessions, 10 small-group recordings, and 20 field-trial enrollments with 18 completers), modeled results averaged 62 minutes—inside the 51–69 minute target—with a 4.6 out of 5 relevance score and a 94% Lesson 2 pass rate. The exercise surfaced two clear pre-launch fixes: tightening ambiguous constraints in Lesson 3 (72% simulated pass rate) and providing an alternative to drag-and-drop on mobile devices.',
+        tools: 'Articulate Storyline 360 \u00b7 SCORM \u00b7 WCAG 2.1 AA Focus Order \u00b7 Global Variables \u00b7 Simulated Formative Evaluation',
+        links: [
+          {
+            label: 'Launch Lesson 1 Prototype (Review 360)',
+            url: 'https://360.articulate.com/review/content/75e98f33-e71c-4108-96dd-6aeb1d8d875b/review'
+          }
+        ]
+      },
+      {
+        id: 'lt8150',
+        indexNum: '02',
+        category: 'management',
+        meta: '2026 \u00b7 GSU Coursework (LT 8150) \u00b7 Fictional Client Scenario \u00b7 Hybrid SCORM + ILT Plan',
+        title: 'TurboPop Distribution Center Training',
+        subtitle: 'A hypothetical 8.5-hour hybrid safety and productivity rollout planned for a fictional client across three regional distribution centers.',
+        summary: 'Coursework project plan covering 6 SCORM modules, a 4-hour practical, a $55,334.95 contingency-backed estimate, Kirkpatrick evaluation, and closeout lessons.',
+        metrics: [
+          { label: 'Curriculum', value: '8.5 Hours' },
+          { label: 'Est. Effort', value: '1,410 Hrs' },
+          { label: 'Modeled Budget', value: '$55,334.95' },
+          { label: 'Cert Target', value: '100% Pass' }
+        ],
+        academicNote: 'TurboPop Distribution Center is a fictional corporate client scenario created for LT 8150 group project management coursework. Curriculum hours, labor estimates ($50,304.50 base / $55,334.95 with 10% contingency), Kirkpatrick evaluation plans, and closeout notes are hypothetical planning artifacts, not a live warehouse rollout.',
+        problem: 'In the course scenario, a fictional beverage company called TurboPop needed to open three new distribution centers at once and onboard floor workers quickly without cutting corners on warehouse safety. Coordinating 9 hypothetical site instructors across time zones with tight SME availability required realistic labor math, clear sign-off gates, and a plan to measure on-the-job behavior.',
+        process: 'Working with a four-person graduate team, I helped structure an 8.5-hour hybrid curriculum plan: 6 SCORM e-learning modules (3.0 hours), 4.0 hours of hands-on floor practice, a 1.0-hour individual safety certification (100% target), and a 0.5-hour final exam (80% threshold). We reconciled an early charter estimate into a Work Breakdown Structure and Cost Estimate ($50,304.50 base labor; $55,334.95 with a 10% contingency across 69 working days), paired with a Risk Register and a Kirkpatrick four-level formative evaluation plan.',
+        outcome: 'The closeout retrospective captured concrete project management fixes we folded into the final baseline: building the 10% contingency in from day one, starting every WBS task with an action verb, checking milestone dates against real calendars after catching a hypothetical floor audit landing on Thanksgiving, and spacing workplace behavior audits 30 to 60 days after launch.',
+        tools: 'Work Breakdown Structure \u00b7 Cost & Labor Estimation \u00b7 Risk Management \u00b7 Kirkpatrick 4-Level Model \u00b7 Hybrid SCORM + ILT',
+        links: []
+      },
+      {
+        id: 'lt8810',
+        indexNum: '03',
+        category: 'architecture',
+        meta: '2026 \u00b7 GSU Coursework (LT 8810) \u00b7 Open Yale PSYC 110 \u00b7 Live Modular Demo',
+        title: 'Rethinking Learning Objects at Scale',
+        subtitle: 'An LMS-agnostic Spine & Infill architecture and 38-object catalog built from Open Yale PSYC 110 lectures.',
+        summary: 'Pairs a local LMS Course Spine with a Two-Tier Metadata Graph (Schema.org/LRMI + 1EdTech CASE), tested live via Google Sites with H5P and QTI.',
+        metrics: [
+          { label: 'Lectures', value: '20 Lectures' },
+          { label: 'Catalog', value: '38 Objects' },
+          { label: 'Deep Audit', value: '9 Units' },
+          { label: 'Duplicates', value: '0 Copies' }
+        ],
+        academicNote: 'This LT 8810 project is an independent graduate design and AI research study built using publicly licensed Open Yale PSYC 110 lectures (CC BY-NC-SA). The Google Sites demo and exploratory Rise 360 build are working prototypes created to test the architecture.',
+        problem: 'Universities love the idea of reusable learning objects, but most repositories fail in practice. Chopping up recorded lectures strips out the professor\'s voice, free-text tags turn into a messy junkyard, and monolithic authoring exports lock content inside one course so updating a single asset across departments is nearly impossible.',
+        process: 'I designed a Spine & Infill model that keeps the professor\'s voice, syllabus framing, and discussions inside the local LMS (the Spine) while storing reusable concept labs and assessments in open web storage (the Infill). Each concept uses a Two-Tier record (LO-DEPT-0000): Tier 1 holds a plain-language 300–400 word core narrative (which also serves as the WCAG 2.2 AA text alternative) mapped to Schema.org/LRMI and verbatim 1EdTech CASE outcomes; Tier 2 links flexible H5P, QTI, or single-concept SCORM assets with per-file IP clearance and version pinning. Using a Keep/Change/Reject AI triage workflow, I extracted all 20 Open Yale PSYC 110 lectures into 38 objects.',
+        outcome: 'Testing real tools forced two important pivots: I shelved an over-engineered custom repository app and ruled out multi-lesson Articulate Rise 360 packages after building Modules 1–2 because locked wrappers block granular reuse. Instead, I proved the open model in a live Google Sites demo where a single Phineas Gage H5P activity (LO-PSYC-0003 via Lumi Cloud) and QTI check run simultaneously inside both PSYC 110 and NEUR 201 with zero duplicate files.',
+        tools: 'Schema.org / LRMI \u00b7 1EdTech CASE & QTI \u00b7 H5P (Lumi Cloud) \u00b7 WCAG 2.2 AA \u00b7 Articulate Rise 360 AI \u00b7 AI Transcript Triage',
+        links: [
+          {
+            label: 'Open Live Modular Demo (Google Sites)',
+            url: 'https://sites.google.com/view/learningobjectmodulardemo/home'
+          },
+          {
+            label: 'View Exploratory Rise 360 Build (Review 360)',
+            url: 'https://360.articulate.com/review/content/f261c49d-8522-4f2a-b97c-afef1c352813/review'
+          }
+        ]
+      },
+      {
+        id: 'starboard-solutions',
+        indexNum: '04',
+        category: 'elearning',
+        meta: '2026 \u00b7 GSU Coursework (LT 7150) \u00b7 Fictional HPT Scenario \u00b7 Storyline Source',
+        title: 'Starboard Solutions Final Version',
+        subtitle: 'A sci-fi Human Performance Technology (HPT) consulting scenario built in Articulate Storyline for LT 7150 (May 2026).',
+        summary: 'Learners advise the fictional Starfarer 1 space colony on fuel delays using Gaps Mapping, JTA/CTA/DIF tables, Rummler\'s Nine Variables, ROI math, and a 5-level evaluation plan.',
+        metrics: [
+          { label: 'Date', value: 'May 2026' },
+          { label: 'Source', value: '.story (43.6 MB)' },
+          { label: 'Scenario', value: 'Starfarer 1' },
+          { label: 'Status', value: 'Coursework Sim.' }
+        ],
+        academicNote: 'Starboard Solutions is a fictional Human Performance Technology (HPT) scenario created for Georgia State University LT 7150 coursework. The summary reflects the companion Starboard Solutions Activity Doc in the LT 7150 Drive folder, since internal .story slides cannot be previewed directly in a browser. All colony budgets, ROI figures, and timelines are fictional assignment numbers.',
+        problem: 'In the fictional scenario, the Starfarer 1 space colony is falling behind on hydrogen fuel production. Learners play a Starboard Solutions consultant tasked with diagnosing the root causes of the engine and extraction delays rather than jumping straight to training.',
+        process: 'Using the companion activity design, learners sort diagnostic clues into Work, Worker, and Workplace categories, review a Gaps Map (SHOULD vs. IS), pick the top bottleneck tasks from a JTA/CTA/DIF table (Asteroid Mapping at 4/5/1 and Extraction Scripting at 5/5/5), and inspect Rummler\'s Nine Variables. They then evaluate four possible fixes—eliminating a 3-strike policy blocked by Miners\' Guild contracts—before costing out a Scripting Workshop, an AI Job Aid, and Quarterly Bounties, setting up a control-group rollout, and mapping metrics across the Kirkpatrick/Phillips five levels.',
+        outcome: 'Saved as a finalized 43.6 MB Articulate Storyline source file (Starboard Solutions Final Version.story) on May 1, 2026, paired with the full activity script in Google Drive. As a fictional coursework simulation, it has no real-world deployment metrics.',
+        tools: 'Articulate Storyline \u00b7 Gaps Map \u00b7 JTA / CTA / DIF \u00b7 Rummler\'s Nine Variables \u00b7 Kirkpatrick / Phillips 5 Levels',
+        links: [
+          {
+            label: 'View .story Source File in Drive',
+            url: 'https://drive.google.com/file/d/1WV5M6gJM1niAXwZahNRjJ8nuqENJpZ47/view?usp=drivesdk'
+          },
+          {
+            label: 'Read Activity Doc in Drive',
+            url: 'https://docs.google.com/document/d/1NEdDJPIKVTECM6C6NnjKxYNOu2Rtp0x5HVw5A5z87fc/edit?usp=drivesdk&ouid=112128897498986657294'
+          }
+        ]
+      },
+      {
+        id: 'xr-learning',
+        indexNum: '05',
+        category: 'elearning',
+        meta: '2022 \u00b7 Articulate Storyline \u00b7 Source Build + Companion Script',
+        title: 'Future of Extended Reality in Learning',
+        subtitle: 'An introductory e-learning module explaining Virtual, Augmented, and Mixed Reality in higher education (March 2022).',
+        summary: 'Built in Articulate Storyline with companion script and quiz documents using headset-perspective scenarios to compare VR, AR, and MR.',
+        metrics: [
+          { label: 'Created', value: 'Mar 2022' },
+          { label: 'Source', value: '.story (562 MB)' },
+          { label: 'Quiz', value: '10 Questions' },
+          { label: 'Survey', value: '4 Likert Items' }
+        ],
+        academicNote: 'This entry pairs the Articulate Storyline source file (Future of Extended Reality in Learning.story, March 2022) with its companion planning documents (Extended Reality Tools in Higher Education.docx and Survey and Knowledge Check.docx) from the Training Content Drive folder. Because internal .story slides cannot be previewed directly in a browser, the summary reflects the verified companion documents. No learner outcome or rollout metrics are recorded.',
+        problem: 'The project set out to introduce higher education audiences to Extended Reality (XR) clearly—helping learners tell Virtual, Augmented, and Mixed Reality apart and weigh practical limits like cost, privacy, and health risks.',
+        process: 'The companion design doc outlines five learning objectives and places learners inside a headset-perspective walkthrough for each technology: an ecology student exploring at insect scale (VR), an IT student viewing component labels overlaid on a desktop PC (AR), and an animal behavior student receiving remote hands-on coaching (MR). Each section returns to a menu for traditional summary screens covering advantages and drawbacks, followed by a 10-question knowledge check and a 4-item feedback survey.',
+        outcome: 'Archived as a 562 MB Articulate Storyline source file in Google Drive alongside its script, citations, quiz, and survey drafts. No post-launch evaluation data is attached.',
+        tools: 'Articulate Storyline \u00b7 Scenario Design \u00b7 Knowledge Check Design \u00b7 Survey Design',
+        links: [
+          {
+            label: 'View .story Source File in Drive',
+            url: 'https://drive.google.com/file/d/1nJRE4awXkDrPVFe5BHZKHte-NwDc0g-Y/view?usp=drivesdk'
+          },
+          {
+            label: 'Read Companion Script Doc',
+            url: 'https://docs.google.com/document/d/1hcOGNUZ67F1fP8EBT_YEdILzHlyXPFWL/edit?usp=drivesdk&ouid=112128897498986657294'
+          }
+        ]
+      },
+      {
+        id: 'pii-battle',
+        indexNum: '06',
+        category: 'elearning',
+        meta: '2021 \u00b7 Articulate Storyline \u00b7 Published HTML5 Demo Package',
+        title: 'PII Battle Demo',
+        subtitle: 'A published Articulate Storyline HTML5 output package archived in Google Drive from December 2021.',
+        summary: 'Published web-ready Storyline package (story.html plus html5, mobile, and story_content folders), documented strictly from verified file metadata.',
+        metrics: [
+          { label: 'Format', value: 'HTML5 Output' },
+          { label: 'Tool', value: 'Storyline' },
+          { label: 'Published', value: 'Dec 2021' },
+          { label: 'Status', value: 'Demo Package' }
+        ],
+        academicNote: 'This entry documents a published Articulate Storyline HTML5 output folder stored in Google Drive (December 2021). Because no companion design document, script, or learner analytics are stored alongside the package, this write-up sticks strictly to verified file metadata and package contents.',
+        problem: 'No companion project brief or problem statement is archived with this output folder, so the original training context is not stated here.',
+        process: 'The build was published out of Articulate Storyline as a standard HTML5 web package containing story.html, analytics-frame.html, meta.xml, and the html5, mobile, and story_content asset directories.',
+        outcome: 'Preserved as a completed December 2021 Storyline HTML5 demo package in Google Drive. No learner completion, evaluation, or deployment metrics are recorded.',
+        tools: 'Articulate Storyline \u00b7 HTML5 Output \u00b7 Mobile Web Package',
+        links: [
+          {
+            label: 'View story.html in Drive',
+            url: 'https://drive.google.com/file/d/1m1lOaI__rd_dx4EjQkijqbrMGQfY8uxP/view?usp=drivesdk'
+          },
+          {
+            label: 'Open Output Folder in Drive',
+            url: 'https://drive.google.com/drive/folders/1fs05Ev1Cjeu8WiiFo69CI2ubH4D-RVXe'
+          }
+        ]
+      }
+    ];
+
+    let activeFilter = 'all';
+    let currentIndex = 0;
+
+    const listEl = document.getElementById('projects-list');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const drawer = document.getElementById('project-drawer');
+    const drawerKicker = document.getElementById('drawer-kicker');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerSubtitle = document.getElementById('drawer-subtitle');
+    const drawerBody = document.getElementById('drawer-body');
+    const drawerCloseBtn = document.getElementById('drawer-close-btn');
+    const drawerDoneBtn = document.getElementById('drawer-done-btn');
+    const drawerPrevBtn = document.getElementById('drawer-prev-btn');
+    const drawerNextBtn = document.getElementById('drawer-next-btn');
+
+    function renderList() {
+      const visible = activeFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === activeFilter);
+
+      listEl.innerHTML = visible.map((p) => `
+        <button type="button" class="project-row" data-open-id="${p.id}">
+          <span class="row-index">${p.indexNum}</span>
+          <span class="row-main">
+            <span class="row-title" style="display:block;">${p.title}</span>
+            <span class="row-meta" style="display:block;">${p.meta}</span>
+            <span class="row-summary" style="display:block;">${p.summary}</span>
+          </span>
+          <span class="row-action">Open &rarr;</span>
+          <span class="row-mobile-action">Open Case Study &rarr;</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('[data-open-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openDrawer(btn.getAttribute('data-open-id'));
+        });
+      });
+    }
+
+    function openDrawer(id) {
+      const idx = PROJECTS.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+      currentIndex = idx;
+      renderDrawer();
+      drawer.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      drawerCloseBtn.focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function renderDrawer() {
+      const p = PROJECTS[currentIndex];
+      drawerKicker.textContent = `${p.indexNum} / ${p.meta}`;
+      drawerTitle.textContent = p.title;
+      drawerSubtitle.textContent = p.subtitle;
+
+      const metricsHtml = p.metrics.map((m) => `
+        <div class="drawer-metric">
+          <div class="drawer-metric-label">${m.label}</div>
+          <div class="drawer-metric-value">${m.value}</div>
+        </div>
+      `).join('');
+
+      const linksHtml = p.links.length > 0
+        ? `
+          <div class="drawer-section">
+            <h4>Links &amp; Source Files</h4>
+            <div class="drawer-links">
+              ${p.links.map((l) => `
+                <a class="drawer-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
+                  ${l.label} &nearr;
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+      drawerBody.innerHTML = `
+        <div class="drawer-note">
+          <strong>Context</strong> ${p.academicNote}
+        </div>
+
+        <div class="drawer-metrics">
+          ${metricsHtml}
+        </div>
+
+        <div class="drawer-section">
+          <h4>The Problem</h4>
+          <p>${p.problem}</p>
+        </div>
+
+        <div class="drawer-section">
+          <h4>The Process</h4>
+          <p>${p.process}</p>
+        </div>
+
+        <div class="drawer-section">
+          <h4>What Happened</h4>
+          <p>${p.outcome}</p>
+        </div>
+
+        <div class="drawer-section">
+          <h4>Tools &amp; Methods</h4>
+          <p style="font-family: 'IBM Plex Sans', sans-serif;" style="font-size: 12.5px; color: var(--ink-muted);">${p.tools}</p>
+        </div>
+
+        ${linksHtml}
+      `;
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        renderList();
+      });
+    });
+
+    drawerCloseBtn.addEventListener('click', closeDrawer);
+    drawerDoneBtn.addEventListener('click', closeDrawer);
+    drawerPrevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + PROJECTS.length) % PROJECTS.length;
+      renderDrawer();
+    });
+    drawerNextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % PROJECTS.length;
+      renderDrawer();
+    });
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) closeDrawer();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // Theme toggle (Dark default, persisted in localStorage)
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeLabel = document.getElementById('theme-label');
+
+    function syncTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+      themeToggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('jg_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      syncTheme();
+    });
+
+    // Mobile nav toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuBtn.textContent = isOpen ? 'Close' : 'Menu';
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.textContent = 'Menu';
+      });
+    });
+
+    // Copy email
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const copyStatus = document.getElementById('copy-status');
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = 'bonze13@gmail.com';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const temp = document.createElement('textarea');
+          temp.value = email;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+        }
+        copyStatus.classList.add('show');
+        setTimeout(() => copyStatus.classList.remove('show'), 3000);
+      } catch (err) {
+        copyStatus.textContent = 'Copy unavailable — use bonze13@gmail.com';
+        copyStatus.classList.add('show');
+      }
+    });
+
+    // Contact form (Netlify-ready attributes + in-page confirmation)
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.add('show');
+      contactForm.reset();
+    });
+
+    syncTheme();
+    renderList();
+  </script>
+</body>
+</html>
