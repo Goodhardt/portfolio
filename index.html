@@ -22,13 +22,7 @@
         </button>
       </div>
       <div class="preview-frame-wrap">
-        <iframe id="doc-preview-iframe" class="preview-iframe" src="about:blank" title="Embedded document preview"></iframe>
-        <div id="doc-preview-local-msg" style="display:none;height:100%;align-items:center;justify-content:center;padding:36px;text-align:center;color:var(--ink-soft);">
-          <div style="max-width:46ch;">
-            <p style="font-family:'Josefin Sans','IBM Plex Sans',sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;">Preview Activates After Publishing</p>
-            <p style="margin:0;font-size:15px;line-height:1.7;">The embedded Microsoft Office Online Viewer needs a live web URL to load <strong id="doc-preview-filename" style="color:var(--ink);"></strong>. Once this file is pushed to GitHub Pages (or your custom domain), it will render right here automatically.</p>
-          </div>
-        </div>
+        <iframe id="doc-preview-iframe" class="preview-iframe" src="about:blank" title="Embedded PDF preview"></iframe>
       </div>
       <div class="preview-caption">
         <span>Embedded view-only preview &middot; Press Esc to close</span>
@@ -1740,8 +1734,8 @@
         links: [
           {
             label: 'View Cost Estimate',
-            previewFile: 'LT 8150 Group 2 TurboPop Cost Estimate.xlsx',
-            previewTitle: 'LT 8150 — TurboPop Cost Estimate (.xlsx)'
+            previewFile: './turbopop-cost-estimate.pdf#toolbar=0&navpanes=0',
+            previewTitle: 'LT 8150 — TurboPop Cost Estimate'
           }
         ]
       },
@@ -1767,7 +1761,7 @@
         links: [
           {
             label: 'View Presentation',
-            previewFile: 'Building Usable Learning Objects.pptx',
+            previewFile: './learning-objects.pdf#toolbar=0&navpanes=0',
             previewTitle: 'LT 8810 — Building Usable Learning Objects'
           },
           {
@@ -1879,7 +1873,7 @@
         links: [
           {
             label: 'Preview Document',
-            previewFile: 'Client Report.docx',
+            previewFile: './client-report.pdf#toolbar=0&navpanes=0',
             previewTitle: 'LT 7150 — ATL University Client Report'
           }
         ]
@@ -2037,25 +2031,12 @@
     const docPreviewModal = document.getElementById('doc-preview-modal');
     const docPreviewTitle = document.getElementById('doc-preview-title');
     const docPreviewIframe = document.getElementById('doc-preview-iframe');
-    const docPreviewLocalMsg = document.getElementById('doc-preview-local-msg');
-    const docPreviewFilename = document.getElementById('doc-preview-filename');
     const docPreviewCloseBtn = document.getElementById('doc-preview-close-btn');
 
-    function openDocPreview(fileName, title) {
-      docPreviewTitle.textContent = title || fileName || 'Document Preview';
-      if (window.location.protocol === 'file:' || !/^https?:$/.test(window.location.protocol)) {
-        docPreviewIframe.style.display = 'none';
-        docPreviewIframe.src = 'about:blank';
-        docPreviewFilename.textContent = fileName;
-        docPreviewLocalMsg.style.display = 'flex';
-      } else {
-        const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '/');
-        const fileUrl = baseUrl + encodeURIComponent(fileName);
-        const viewerUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(fileUrl);
-        docPreviewLocalMsg.style.display = 'none';
-        docPreviewIframe.style.display = 'block';
-        docPreviewIframe.src = viewerUrl;
-      }
+    function openDocPreview(pdfUrl, title) {
+      docPreviewTitle.textContent = title || 'Document Preview';
+      docPreviewIframe.title = title || 'Embedded PDF preview';
+      docPreviewIframe.src = pdfUrl;
       docPreviewModal.classList.add('open');
       document.body.style.overflow = 'hidden';
       docPreviewCloseBtn.focus();
@@ -2064,8 +2045,6 @@
     function closeDocPreview() {
       docPreviewModal.classList.remove('open');
       docPreviewIframe.src = 'about:blank';
-      docPreviewLocalMsg.style.display = 'none';
-      docPreviewIframe.style.display = 'block';
       if (!drawer.classList.contains('open')) {
         document.body.style.overflow = '';
       }
