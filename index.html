@@ -8,6 +8,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Josefin+Sans:wght@300;400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet" />
+
+  <!-- Embedded View-Only Document Preview Modal -->
+  <div id="doc-preview-modal" class="preview-overlay" role="dialog" aria-modal="true" aria-labelledby="doc-preview-title">
+    <div class="preview-dialog">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <div class="preview-kicker">View-Only Preview</div>
+          <h3 id="doc-preview-title" class="preview-title">Document</h3>
+        </div>
+        <button id="doc-preview-close-btn" type="button" class="drawer-close" aria-label="Close document preview">
+          Close &times;
+        </button>
+      </div>
+      <div class="preview-frame-wrap">
+        <iframe id="doc-preview-iframe" class="preview-iframe" src="about:blank" title="Embedded document preview"></iframe>
+        <div id="doc-preview-local-msg" style="display:none;height:100%;align-items:center;justify-content:center;padding:36px;text-align:center;color:var(--ink-soft);">
+          <div style="max-width:46ch;">
+            <p style="font-family:'Josefin Sans','IBM Plex Sans',sans-serif;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;">Preview Activates After Publishing</p>
+            <p style="margin:0;font-size:15px;line-height:1.7;">The embedded Microsoft Office Online Viewer needs a live web URL to load <strong id="doc-preview-filename" style="color:var(--ink);"></strong>. Once this file is pushed to GitHub Pages (or your custom domain), it will render right here automatically.</p>
+          </div>
+        </div>
+      </div>
+      <div class="preview-caption">
+        <span>Embedded view-only preview &middot; Press Esc to close</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     try {
       if (localStorage.getItem('jg_theme') === 'light') {
@@ -1231,6 +1259,99 @@
       display: flex;
       gap: 16px;
     }
+    /* Embedded View-Only Document Preview Modal */
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .preview-overlay {
+        padding: 32px;
+      }
+    }
+
+    .preview-overlay.open {
+      display: flex;
+    }
+
+    .preview-dialog {
+      width: 100%;
+      max-width: 1120px;
+      height: 88vh;
+      max-height: 920px;
+      background: var(--bg);
+      border: 1px solid var(--rule-strong);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .preview-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .preview-title-wrap {
+      min-width: 0;
+    }
+
+    .preview-kicker {
+      font-family: 'Josefin Sans', 'IBM Plex Sans', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .preview-title {
+      margin: 2px 0 0;
+      font-family: 'Tenor Sans', 'Josefin Sans', Georgia, serif;
+      font-size: 18px;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .preview-frame-wrap {
+      flex: 1;
+      width: 100%;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--bg);
+    }
+
+    .preview-caption {
+      padding: 10px 24px;
+      border-top: 1px solid var(--rule);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
@@ -1283,10 +1404,7 @@
           <span class="deco-corner br" aria-hidden="true"></span>
 
           <p class="hero-meta">Georgia Tech &nbsp;&middot;&nbsp; Georgia State University</p>
-          <h1 class="hero-title">I build practical training and learning systems that work for real people.</h1>
-          <p class="hero-lead">
-            Since 2018, I have worked across training, e-learning, and human performance—first leading customer support trainers, and now building courses and learning tools at Georgia Tech while finishing my Master's in Instructional Design and Technology at Georgia State University.
-          </p>
+          <h1 class="hero-title">I build practical learning experiences and systems that work for real people and organizations.</h1>
 
           <div class="hero-actions">
             <a href="#projects" class="btn-primary">Read Project Index &darr;</a>
@@ -1329,7 +1447,7 @@
             <ul class="principles-list">
               <li>
                 <span class="idx">I.</span>
-                <span>Start with what people actually need to do on the job or in daily life.</span>
+                <span>Work directly with the people the learning is for—whether that means sitting in and doing their job during corporate training, or leaning on being a student myself when designing for students.</span>
               </li>
               <li>
                 <span class="idx">II.</span>
@@ -1337,20 +1455,20 @@
               </li>
               <li>
                 <span class="idx">III.</span>
-                <span>Keep content modular, accessible, and easy for instructors to maintain.</span>
+                <span>Keep the content as painless and non-boring as possible (within reason).</span>
               </li>
             </ul>
           </div>
 
           <div class="about-prose">
             <p>
-              I started out in theatre and hospitality back in 2013, which taught me how to read an audience, keep people engaged, and stay calm when things go off-script. When I moved into managing customer support trainers in 2018, I saw firsthand how much bad training slows people down—and how much good, clear training helps them succeed.
+              Almost my entire work history has been customer- or client-focused, so reading the room and managing the needs of whoever I am working with or for comes naturally. That started back in theatre and hospitality in 2013, where I learned how to hold an audience, keep people engaged, and stay calm when things go off-script. Moving into training and managing customer support trainers in 2018 just gave me a clearer lens on how much bad training slows people down—and how much good, clear training helps.
             </p>
             <p>
               Today, as an Instructional Technologist at Georgia Tech, I design e-learning, support faculty and trainers, and solve human performance problems across teams. Alongside that work, I am completing my Master's in Instructional Design and Technology at Georgia State University.
             </p>
             <p>
-              The index below gathers six projects spanning my Georgia State graduate coursework and earlier Articulate Storyline builds. Every entry clearly separates working builds from simulated evaluation data, fictional client scenarios, and archived source files.
+              The index below gathers seven projects spanning my Georgia State graduate coursework and earlier Articulate Storyline builds. Every entry clearly separates working builds from simulated evaluation data, fictional client scenarios, and coursework reports.
             </p>
           </div>
         </div>
@@ -1375,7 +1493,7 @@
           </p>
 
           <div role="group" aria-label="Filter projects by area" class="filter-row">
-            <button type="button" data-filter="all" class="filter-btn active">All (06)</button>
+            <button type="button" data-filter="all" class="filter-btn active">All (07)</button>
             <button type="button" data-filter="elearning" class="filter-btn">eLearning</button>
             <button type="button" data-filter="management" class="filter-btn">Management</button>
             <button type="button" data-filter="architecture" class="filter-btn">Architecture</button>
@@ -1404,11 +1522,9 @@
           <div class="skill-group">
             <h3 class="skill-title">Design &amp; Learning Science</h3>
             <ul class="skill-items">
-              <li>Knowles' Adult Learning Principles</li>
               <li>Kapur's Productive Failure</li>
               <li>Merrill's First Principles (Learn, See, Do)</li>
               <li>Job Task, Cognitive Task &amp; DIF Analysis</li>
-              <li>Scenario-Based Assessment</li>
               <li>WCAG 2.1 / 2.2 AA Accessibility</li>
             </ul>
           </div>
@@ -1419,8 +1535,6 @@
               <li>Articulate Storyline 360</li>
               <li>Articulate Rise 360</li>
               <li>H5P &amp; Lumi Cloud</li>
-              <li>HTML / CSS / JavaScript</li>
-              <li>Storyboarding &amp; LXD Documentation</li>
               <li>Voiceover &amp; Activity Scripting</li>
             </ul>
           </div>
@@ -1429,11 +1543,9 @@
             <h3 class="skill-title">Standards &amp; Architecture</h3>
             <ul class="skill-items">
               <li>SCORM Packaging &amp; HTML5 Output</li>
-              <li>1EdTech CASE &amp; QTI</li>
-              <li>Schema.org / LRMI</li>
               <li>Spine &amp; Infill Learning Objects</li>
               <li>Two-Tier Metadata Design</li>
-              <li>AI Transcript Triage Workflows</li>
+              <li>AI Assisted Workflows</li>
             </ul>
           </div>
 
@@ -1441,11 +1553,9 @@
             <h3 class="skill-title">Planning &amp; Evaluation</h3>
             <ul class="skill-items">
               <li>Work Breakdown Structures (WBS)</li>
-              <li>Labor &amp; Cost Estimation</li>
               <li>Risk Management &amp; Closeout Plans</li>
               <li>Kirkpatrick / Phillips Evaluation Models</li>
               <li>Gaps Map &amp; Rummler's Nine Variables</li>
-              <li>Three-Phase Usability Testing</li>
             </ul>
           </div>
         </div>
@@ -1629,9 +1739,9 @@
         tools: 'Work Breakdown Structure \u00b7 Cost & Labor Estimation \u00b7 Risk Management \u00b7 Kirkpatrick 4-Level Model \u00b7 Hybrid SCORM + ILT',
         links: [
           {
-            label: 'Download Cost Estimate (.xlsx)',
-            url: './LT%208150%20Group%202%20TurboPop%20Cost%20Estimate.xlsx',
-            isDownload: true
+            label: 'View Cost Estimate',
+            previewFile: 'LT 8150 Group 2 TurboPop Cost Estimate.xlsx',
+            previewTitle: 'LT 8150 — TurboPop Cost Estimate (.xlsx)'
           }
         ]
       },
@@ -1656,14 +1766,13 @@
         tools: 'Schema.org / LRMI \u00b7 1EdTech CASE & QTI \u00b7 H5P (Lumi Cloud) \u00b7 WCAG 2.2 AA \u00b7 Articulate Rise 360 AI \u00b7 AI Transcript Triage',
         links: [
           {
-            label: 'Download Presentation (.pptx)',
-            url: './Building%20Usable%20Learning%20Objects.pptx',
-            isDownload: true
+            label: 'View Presentation',
+            previewFile: 'Building Usable Learning Objects.pptx',
+            previewTitle: 'LT 8810 — Building Usable Learning Objects'
           },
           {
             label: 'Open Live Modular Demo (Google Sites)',
-            url: 'https://sites.google.com/view/learningobjectmodulardemo/home',
-            isDownload: false
+            url: 'https://sites.google.com/view/learningobjectmodulardemo/home'
           }
         ]
       },
@@ -1747,6 +1856,33 @@
             isDownload: false
           }
         ]
+      },
+      {
+        id: 'lt7150-client-report',
+        indexNum: '07',
+        category: 'management',
+        meta: '2026 \u00b7 GSU Coursework (LT 7150) \u00b7 Fictional HPT Consulting Report',
+        title: 'ATL University Course Production Optimization',
+        subtitle: 'A human performance improvement (HPI) consulting report diagnosing online course production delays for a fictional university client.',
+        summary: 'Applies Gaps Mapping, JTA/CTA/DIF, KSA, and Rummler\'s Nine Variables to close a 4-month production gap using incentives, a workshop, and an AI job aid.',
+        metrics: [
+          { label: 'Prod. Gap', value: '10 \u2192 6 Mo' },
+          { label: 'Pilot Cost', value: '$5,220' },
+          { label: 'Modeled ROI', value: '101% Pilot' },
+          { label: 'Repeat ROI', value: '955% Post' }
+        ],
+        academicNote: 'ATL University and the Incremental consulting agency are fictional scenarios created for Georgia State University LT 7150 coursework (Spring 2026). All timelines, labor rates, cost-benefit ratios, and ROI figures are modeled coursework estimates—not a live client engagement.',
+        problem: 'In the course scenario, ATL University\'s Online Education department saw its average online course build stretch from 6 months to 10 months—costing an estimated $10,500 per course in instructional designer idle and crunch time (75 hrs/mo × 4 months at $35/hr). Leadership initially asked for training, so the report first investigated whether the bottleneck was actually a skill gap, an incentive problem, or both.',
+        process: 'I ran an Organizational Analysis, Gaps Map, JTA/CTA/DIF table (identifying Lesson Scripting at 5/5/5 and Recording at 4/5/4), KSA breakdown, and Rummler\'s Nine Variables root-cause matrix. From there I costed out four options: a backloaded quarterly milestone payment structure, a 3-strike delinquency rule, a 1-hour blueprinting and scripting onboarding workshop, and a "How to AI" job aid tailored to faculty workflows—then mapped KPIs and 1-year success targets for each.',
+        outcome: 'The report recommended dropping the 3-strike penalty because varied faculty contracts and tenure protections make punitive rules hard to enforce and counterproductive. Combining the milestone incentive structure, workshop, and AI job aid totaled $5,220 for the pilot course against $10,500 in modeled savings (101% initial ROI), dropping to $995 in ongoing costs for subsequent builds (955% post-intervention ROI).',
+        tools: 'Front-End Analysis \u00b7 Gaps Map \u00b7 JTA / CTA / DIF \u00b7 KSA Analysis \u00b7 Rummler\'s Nine Variables \u00b7 Cost-Benefit & ROI',
+        links: [
+          {
+            label: 'Preview Document',
+            previewFile: 'Client Report.docx',
+            previewTitle: 'LT 7150 — ATL University Client Report'
+          }
+        ]
       }
     ];
 
@@ -1823,10 +1959,10 @@
           <div class="drawer-section">
             <h4>Links &amp; Source Files</h4>
             <div class="drawer-links">
-              ${p.links.map((l) => l.isDownload ? `
-                <a class="drawer-link" href="${l.url}" download>
-                  ${l.label} &darr;
-                </a>
+              ${p.links.map((l) => l.previewFile ? `
+                <button type="button" class="drawer-link" style="background:transparent;cursor:pointer;" data-preview-file="${l.previewFile}" data-preview-title="${l.previewTitle || l.label}">
+                  ${l.label} &#9744;
+                </button>
               ` : `
                 <a class="drawer-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
                   ${l.label} &nearr;
@@ -1868,6 +2004,12 @@
 
         ${linksHtml}
       `;
+
+      drawerBody.querySelectorAll('[data-preview-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openDocPreview(btn.getAttribute('data-preview-file'), btn.getAttribute('data-preview-title'));
+        });
+      });
     }
 
     filterButtons.forEach((btn) => {
@@ -1891,9 +2033,56 @@
     drawer.addEventListener('click', (e) => {
       if (e.target === drawer) closeDrawer();
     });
+    // Embedded View-Only Document Preview Modal
+    const docPreviewModal = document.getElementById('doc-preview-modal');
+    const docPreviewTitle = document.getElementById('doc-preview-title');
+    const docPreviewIframe = document.getElementById('doc-preview-iframe');
+    const docPreviewLocalMsg = document.getElementById('doc-preview-local-msg');
+    const docPreviewFilename = document.getElementById('doc-preview-filename');
+    const docPreviewCloseBtn = document.getElementById('doc-preview-close-btn');
+
+    function openDocPreview(fileName, title) {
+      docPreviewTitle.textContent = title || fileName || 'Document Preview';
+      if (window.location.protocol === 'file:' || !/^https?:$/.test(window.location.protocol)) {
+        docPreviewIframe.style.display = 'none';
+        docPreviewIframe.src = 'about:blank';
+        docPreviewFilename.textContent = fileName;
+        docPreviewLocalMsg.style.display = 'flex';
+      } else {
+        const baseUrl = window.location.origin + window.location.pathname.replace(/\/[^/]*$/, '/');
+        const fileUrl = baseUrl + encodeURIComponent(fileName);
+        const viewerUrl = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(fileUrl);
+        docPreviewLocalMsg.style.display = 'none';
+        docPreviewIframe.style.display = 'block';
+        docPreviewIframe.src = viewerUrl;
+      }
+      docPreviewModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      docPreviewCloseBtn.focus();
+    }
+
+    function closeDocPreview() {
+      docPreviewModal.classList.remove('open');
+      docPreviewIframe.src = 'about:blank';
+      docPreviewLocalMsg.style.display = 'none';
+      docPreviewIframe.style.display = 'block';
+      if (!drawer.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    docPreviewCloseBtn.addEventListener('click', closeDocPreview);
+    docPreviewModal.addEventListener('click', (e) => {
+      if (e.target === docPreviewModal) closeDocPreview();
+    });
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) {
-        closeDrawer();
+      if (e.key === 'Escape') {
+        if (docPreviewModal.classList.contains('open')) {
+          closeDocPreview();
+        } else if (drawer.classList.contains('open')) {
+          closeDrawer();
+        }
       }
     });
 
